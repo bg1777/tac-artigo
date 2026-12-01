@@ -1,0 +1,369 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\sloppy
+
+\title{Trajetória acadêmica de estudantes de Computação na UnB: comparação descritiva entre os campi Darcy Ribeiro e FCTE}
+
+\author{Bernardo G. Rodrigues\inst{1}, Caio M. Carvalho\inst{1}}
+
+\address{Departamento de Ciência da Computação -- Universidade de Brasília
+  (UNB)\\
+  Brasília -- DF -- Brasil
+\email{\{bernardo.rodrigues,carvalho.caio\}@aluno.unb.br}
+}
+
+\begin{document} 
+
+\maketitle
+
+\begin{resumo}
+  A Universidade de Brasília possui quatro campi; este estudo compara descritivamente os campi Darcy Ribeiro (Asa Norte) e FCTE (Gama), que ofertam bacharelados em computação (Ciência da Computação e Engenharia de Computação no Darcy Ribeiro; Engenharia de Software na FCTE). O objetivo é descrever, de forma comparativa, como a alocação do curso e contextos associados aos campi se relacionam a indicadores de trajetória educacional de estudantes de computação (permanência, conclusão acumulada e desistência acumulada), com análise complementar por períodos de anos de referência (incluindo 2020--2024), a partir de dados secundários públicos do Inep (2015--2024). Os resultados apresentam diferenças observadas entre os grupos nos horizontes analisados e variações temporais descritivas nos riscos anuais por faixa etária, sem atribuição causal; as limitações incluem sobreposição entre curso, campus e regime de ingresso (incluindo Área Básica de Ingresso na FCTE em parte do período) e a ausência de variáveis socioeconômicas individuais nos dados agregados.
+\end{resumo}
+
+\begin{abstract}
+  The University of Bras\'ilia (UnB) has four campuses; this study provides a descriptive comparison between Darcy Ribeiro (Asa Norte) and FCTE (Gama), which offer undergraduate computing programs (Computer Science and Computer Engineering at Darcy Ribeiro; Software Engineering at FCTE). The aim is to describe, comparatively, how program allocation and campus-related contexts relate to educational trajectory indicators of computing students (retention, accumulated completion, and accumulated dropout), with complementary analysis by reference-year periods (including 2020--2024), using public secondary data from Inep (2015--2024). Results show observed differences between groups in the analyzed horizons and descriptive temporal variation in annual risks by age group, without causal attribution; limitations include overlap among program, campus, and admission regime (including the Basic Entrance Area track at FCTE in part of the period) and the absence of individual socioeconomic variables in aggregated data.
+\end{abstract}
+
+\section{Introdução}
+
+Os campi analisados estão em regiões com características socioeconômicas e urbanas distintas da região metropolitana de Brasília. Além da localização, diferem em porte institucional: o campus Darcy Ribeiro é de grande porte, enquanto a FCTE é um campus menor, com cinco bacharelados. O estudo busca descrever se essas e outras diferenças contextuais se associam a diferenças observadas no desempenho acadêmico e na evasão acadêmica.
+
+No contexto da trajetória acadêmica dos estudantes de cursos relacionados a tecnologia, esse artigo busca responder a questão de pesquisa: De que forma a alocação do curso e o perfil do campus (Darcy Ribeiro vs. FCTE) impactam os indicadores de trajetória educacional dos alunos de computação? Para isso, foram utilizados os indicadores oficiais de trajetória do Inep e intervalos de confiança de Wilson e Newcombe, sobre dados educacionais coletados no período de 2015 a 2024. Esse estudo visa dar luz às diferentes necessidades dos estudantes de cada campus, possibilitando adaptações por parte tanto dos departamentos quanto da reitoria.
+
+O restante do estudo está organizado da seguinte forma: Seção~2 (Trabalhos relacionados); Seção~3 (Metodologia); Seção~4 (Resultados e discussão); Seção~5 (Limitações da pesquisa); e Seção~6 (Conclusão e trabalhos futuros).
+
+
+%\subsection{Referencial Teórico}
+%Na metodologia, serão usados diversos algoritmos e métodos explicados a seguir. Eles visam trazer um apoio teórico e provas às discussões e conclusões futuras. Regressão logística e Teste de Kruskal-Wallis foram utilizados para localizar a taxa de evasão, possibilitando o controle de outras variáveis para isolar o resultado local de cada campus. Já a análise de sobrevivência, utilizando Kaplan-Meier e teste log-rank, busca estimar o tempo até a desistência por parte do estudante, quando os dados o permitirem.
+
+\subsection{Trajetória, coorte e indicadores de fluxo}
+
+Uma coorte de ingressantes reúne os estudantes que entraram em um mesmo curso em um mesmo ano. O Inep acompanha cada coorte e classifica a situação de vínculo de cada estudante, em cada ano, em três condições: permanência, desistência e conclusão~\cite{inep2017metodologia}. A permanência corresponde aos vínculos ativos, isto é, aos estudantes com situação ``cursando'' ou ``matrícula trancada''. A conclusão corresponde aos estudantes ``formados''. A desistência corresponde aos estudantes ``desvinculados do curso'' ou ``transferidos para outro curso da mesma instituição''~\cite{inep2017metodologia}.
+
+Por isso, a desistência é medida no nível do curso e não equivale necessariamente ao abandono da universidade ou do ensino superior: um estudante que muda de curso dentro da UnB conta como desistente do curso de origem~\cite{inep2017metodologia}. 
+Neste artigo, usamos ``desistência'' para o indicador do Inep e reservamos ``evasão'' para o fenômeno mais amplo discutido na literatura.
+
+Para um curso $j$, ano de ingresso $T$ e ano de referência $t$, os indicadores são definidos por:
+
+\begin{align}
+  \mathrm{TAP}_{j,T,t} &= 100\,\frac{P_{j,T,t}}{IG_{j,T}-F_{j,T,t}},\label{eq:tap}\\
+  \mathrm{TCA}_{j,T,t} &= 100\,\frac{C_{j,T,t}}{IG_{j,T}-F_{j,T,t}},\label{eq:tca}\\
+  \mathrm{TDA}_{j,T,t} &= 100\,\frac{D_{j,T,t}}{IG_{j,T}-F_{j,T,t}},\label{eq:tda}
+\end{align}
+
+em que $IG_{j,T}$ é o número de ingressantes da coorte, $P_{j,T,t}$ é o número de estudantes com vínculo ativo em $t$, $C_{j,T,t}$ e $D_{j,T,t}$ são, respectivamente, o número acumulado de formados e de desistentes até $t$, e $F_{j,T,t}$ é o 
+número acumulado de falecidos entre $T$ e $t$~\cite{inep2017metodologia}. Em qualquer ano, a soma $\mathrm{TAP}+\mathrm{TCA}+\mathrm{TDA}$ é igual a 100\%.
+
+O Inep define também o prazo de integralização como o período mínimo de integralização do curso acrescido de um ano, quando esse período é inteiro, e o prazo de acompanhamento como o dobro do período mínimo~\cite{inep2017metodologia}. Nos dados utilizados, o prazo de integralização é de 5 anos para Ciência da Computação e Engenharia de Software e de 6 anos para Engenharia de Computação, cujo período mínimo é de 5 anos.
+
+Cursos de destino de uma Área Básica de Ingresso (ABI), nos quais a entrada é única e a escolha da formação ocorre após um ciclo básico, recebem tratamento específico. Na metodologia do Inep, os vínculos desses estudantes ao curso de destino são 
+incorporados à coorte com a data de ingresso original da ABI, e a eles é imputada a situação de permanência nos anos anteriores à sua entrada na coorte~\cite{inep2017metodologia}. A metodologia detalhada pelo Inep descreve a coorte de 2010; assumimos que os 
+indicadores publicados para as coortes seguintes seguem o mesmo procedimento.
+
+\subsection{Interpretação estatística das taxas}
+
+Cada taxa é uma proporção $\hat p = k/n$, em que $k$ é a contagem de interesse e $n$ o denominador ajustado, $IG-F$. A diferença entre dois grupos é expressa em pontos percentuais (p.p.), isto é, a subtração das duas porcentagens, e não como variação 
+relativa.
+
+Para quantificar a incerteza de uma proporção, usamos o intervalo de Wilson com $z=1{,}96$~\cite{wilson1927}:
+
+\begin{equation}
+  \hat p_{\pm}=\frac{\hat p+\dfrac{z^{2}}{2n}\pm z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^{2}}{4n^{2}}}}{1+\dfrac{z^{2}}{n}}.
+  \label{eq:wilson}
+\end{equation}
+
+Para a diferença $d=\hat p_1-\hat p_2$ entre dois grupos, usamos o intervalo de Newcombe, que combina os limites de Wilson $(l_i,u_i)$ de cada grupo~\cite{newcombe1998}:
+
+\begin{align}
+  L&=d-\sqrt{(\hat p_1-l_1)^2+(u_2-\hat p_2)^2},\label{eq:newL}\\
+  U&=d+\sqrt{(u_1-\hat p_1)^2+(\hat p_2-l_2)^2}.\label{eq:newU}
+\end{align}
+
+Esses intervalos supõem grupos independentes e um modelo probabilístico para os resultados. Como analisamos as coortes registradas na base, e não uma amostra, são tratados como medida complementar de estabilidade das estimativas (não como erro amostral de inferência clássica).
+
+\section{Trabalhos relacionados} \label{sec:firstpage}
+
+A literatura sobre evasão e trajetória no ensino superior brasileiro é extensa. Para situar este trabalho, os estudos consultados foram organizados em três eixos: (i) evasão e desempenho em cursos de computação da UnB; (ii) análises de evasão baseadas no Censo da Educação Superior e nos indicadores de trajetória do Inep; e (iii) estudos sobre fatores e previsão de evasão em cursos de computação. A busca foi realizada na Scopus e complementada por bases abertas.
+
+\subsection{Evasão e desempenho em computação na UnB}
+\cite{Silveira_2022} analisaram o desempenho na disciplina introdutória de programação (CS1) entre 2012 e 2019, em quatro cursos do Departamento de Ciência da Computação da UnB. A amostra final reuniu 2.030 estudantes, comparados entre cotistas e não cotistas com modelo linear generalizado, gradient boosting e random forest. Entre os resultados, destacam-se a relevância do consumo de refeições subsidiadas e a maior taxa de reprovação de cotistas nas engenharias de Computação e Mecatrônica.
+
+\cite{Mathews:2023} buscam identificar fatores de desempenho acadêmico e social associados à evasão no curso de Ciência da Computação da UnB. \cite{holanda_2025} ampliam a investigação para variáveis socioeconômicas, formas de ingresso e efeitos da Lei de Cotas, com mineração de dados educacionais. Esses estudos são os mais próximos do contexto institucional deste artigo. Por incorporarem variáveis individuais e socioeconômicas, tendem a depender de registros administrativos da universidade, o que enriquece a análise no nível do estudante. Pelos resumos, também se concentram em cursos do Departamento de Ciência da Computação e não comparam campi.
+
+\cite{cabello_2021} comparam a desistência de ingressantes da UnB por forma de ingresso (SISU, PAS e Vestibular), aplicando as taxas de desistência anual e acumulada propostas pelo \cite{inep2017metodologia} a dados do sistema acadêmico da universidade. O estudo mostra que o SISU concentra a desistência nos dois primeiros anos e que as diferenças se aproximam a partir do terceiro. Seu interesse para este artigo é metodológico: adota a lógica de coortes e indicadores de trajetória do Inep em um contexto da UnB, mas com foco em formas de ingresso e sem recorte por área ou campus.
+
+\subsection{Evasão com dados do Censo da Educação Superior}
+\cite{Saccaro_França_Jacinto_2019} aplicaram análise de sobrevivência aos dados do Censo de 2009 a 2014 para cursos das áreas de Ciências, Matemática e Computação e de Engenharia, Produção e Construção. Encontraram evasão maior em instituições privadas, menor tempo de permanência entre homens e estudantes mais velhos e maior retenção entre beneficiários de apoio financeiro. 
+
+\cite{Hoffmann_Nunes_Muller_2019} usam o Censo de 2009 a 2014 para sistematizar o cálculo da evasão e discutem sua utilidade para a gestão de cursos e instituições. \cite{Peña-Ramírez:2023} modelam estatisticamente a taxa de evasão no primeiro ano de ingressantes de 2018, a partir dos microdados do Censo, em cursos que incluem Ciência da Computação. \cite{saraiva_2023} apresentam um panorama descritivo dos cursos de TIC no Brasil entre 2015 e 2021, abordando evasão, distribuição regional, modalidade, sexo e situação de matrícula.
+
+Esses trabalhos mostram o potencial do Censo para estudar trajetórias, mas operam em escala nacional, por área ou por conjunto de cursos, e não comparam unidades de uma mesma universidade. Além disso, parte deles foi produzida quando os microdados de estudantes eram divulgados em formato individual.
+
+\subsection{Fatores e previsão de evasão em computação}
+\cite{Hoed_2018} investigam a influência da abstração algorítmica e do conhecimento matemático nas taxas de evasão de cursos de Computação, a partir de uma pesquisa com estudantes e do acompanhamento da situação dos alunos entre 2010 e 2014. \cite{Costa2021ModelFP} propõem um modelo de previsão do risco de evasão em um curso de Ciência da Computação com dados dos três primeiros semestres. Ambos enfatizam preditores no nível do estudante, como desempenho e conhecimento prévio, que não estão disponíveis nos arquivos públicos agregados do Censo.
+
+\subsection{Síntese e diferenciais deste trabalho}
+
+\begin{table}[ht]
+  \centering
+  \caption{Síntese e diferenças deste trabalho}
+  \label{tab:sintese-trabalhos}
+  \footnotesize
+  \begin{tabular}{@{}p{3.8cm}p{2.9cm}p{3.4cm}p{5.3cm}@{}}
+    \toprule
+    \textbf{Trabalho} & \textbf{Dados e escopo} & \textbf{Foco principal} & \textbf{Diferença em relação a este artigo} \\
+    \midrule
+    \cite{Silveira_2022} &
+      Dados internos da UnB; CS1; 2012--2019 &
+      Desempenho em disciplina; cotistas e não cotistas &
+      Este artigo analisa percursos dos cursos, não uma disciplina, e compara campi. \\
+    \addlinespace
+    \cite{Mathews:2023}; \cite{holanda_2025} &
+      UnB; Ciência da Computação &
+      Fatores da evasão; modelos preditivos &
+      Este artigo compara cursos de computação entre campi com dados públicos. \\
+    \addlinespace
+    \cite{cabello_2021} &
+      Dados internos da UnB; 2014--2017 &
+      Forma de ingresso e desistência &
+      Este artigo compara campi e cursos de computação, não formas de ingresso. \\
+    \addlinespace
+    \cite{Saccaro_França_Jacinto_2019} &
+      Censo; 2009--2014; escala nacional &
+      Sobrevivência por área, rede e perfil &
+      Este artigo é institucional, recente e adaptado ao formato agregado atual. \\
+    \addlinespace
+    \cite{saraiva_2023} &
+      Censo; 2015--2021; TIC no Brasil &
+      Panorama descritivo nacional &
+      Este artigo aprofunda uma universidade e inclui 2022--2024. \\
+    \addlinespace
+    \cite{Peña-Ramírez:2023}; \cite{Hoffmann_Nunes_Muller_2019} &
+      Censo; ingressantes de 2018 ou 2009--2014 &
+      Modelagem estatística e gestão &
+      Este artigo usa coortes e indicadores oficiais de trajetória. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Frente a esse conjunto, este trabalho se distingue em cinco pontos. Os pontos 3 e 4 dependem da execução das análises e, por isso, descrevem a proposta do estudo.
+
+1. Unidade de comparação. Nos trabalhos localizados, a comparação se dá por disciplina, curso, forma de ingresso, categoria administrativa ou área do conhecimento. Este artigo toma o campus como eixo, contrastando Darcy Ribeiro e FCTE dentro da mesma universidade. Isso mantém constantes a instituição, a gestão central e o ambiente regulatório, algo que estudos nacionais não permitem.
+
+2. Cursos considerados. A pesquisa reúne Ciência da Computação e Engenharia de Computação, no campus Darcy Ribeiro, e Engenharia de Software, na FCTE. Os estudos da UnB encontrados concentram-se em cursos do Departamento de Ciência da Computação. A inclusão de um curso de computação ofertado fora do campus sede amplia o contexto analisado.
+
+3. Base pública e reprodutível. Em vez de dados administrativos internos, a proposta emprega o Censo da Educação Superior e os indicadores de trajetória do Inep, de acesso aberto. Qualquer pessoa pode, em princípio, conferir os resultados. A metodologia oficial de coortes, com taxas de permanência, conclusão acumulada e desistência acumulada, é adaptada ao formato público atual, agregado por curso, que inviabiliza replicar estudos baseados em microdados individuais.
+
+4. Recorte recente. O período de 2015 a 2024 abrange anos posteriores aos de \cite{Saccaro_França_Jacinto_2019} e \cite{saraiva_2023}, incluindo os anos de pandemia e pós-pandemia. A comparação usará horizontes iguais de acompanhamento por coorte, para evitar confrontar grupos com tempos distintos de observação.
+
+5. Cuidado interpretativo. O desenho reconhece que curso e campus se sobrepõem e que o ingresso na FCTE ocorre por área básica de Engenharias, com escolha posterior do curso. Por isso, as diferenças observadas serão descritas e discutidas sem atribuição causal à localização.
+
+Esses diferenciais têm um custo. Os dados públicos não trazem renda, escola de origem, notas ou outras variáveis individuais presentes em \cite{Silveira_2022} e \cite{holanda_2025}. O artigo oferece, assim, uma contribuição descritiva e complementar, que identifica se há diferenças entre campi e em que momento da trajetória elas aparecem, mas não explica seus mecanismos. Estudos com dados internos permanecem necessários para essa etapa.
+
+
+\section{Metodologia}
+
+\subsection{Delineamento e fonte de dados}
+A pesquisa teve caráter quantitativo, observacional e retrospectivo, utilizando dados secundários públicos do Censo da Educação Superior e dos Indicadores de Trajetória da Educação Superior, ambos disponibilizados pelo Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)~\cite{inep_indicadores_trajetoria}. O recorte temporal abrangeu os anos de referência de 2015 a 2024, delimitado pela disponibilidade das bases mais recentes e acompanhado por meio dos dicionários de variáveis e documentos metodológicos do Inep~\cite{inep2017metodologia}.
+
+O formato público de divulgação dos microdados foi reorganizado com agregação por curso, conforme o relatório de proteção de dados do Inep~\cite{inep2022relatorio}. Portanto, o estudo não utilizou registros individuais de estudantes: a unidade principal nas séries anuais foi o curso em cada ano de referência e, nas análises de trajetória, a combinação entre curso, coorte de ingresso e ano de acompanhamento.
+
+\subsection{Seleção e preparação dos registros}
+A partir dos arquivos cadastrais do Censo (2015--2024) e das planilhas de trajetória do Inep, foram selecionados os registros da Universidade de Brasília (código institucional 2) e identificados os três bacharelados vinculados à área de Computação/TIC: Ciência da Computação (código 127) e Engenharia de Computação (código 122204), no campus Darcy Ribeiro, e Engenharia de Software (código 112891), no campus FCTE (Tabela~\ref{tab:campi-cursos}). A vinculação ao campus foi verificada em fontes cadastrais e institucionais, não apenas pelo município.
+
+Na preparação da base, inspecionaram-se alterações de esquema e cobertura entre as edições do Censo, padronizaram-se variáveis, removeram-se duplicidades segundo as chaves de identificação de cada arquivo e documentou-se o tratamento de informações ausentes e inconsistentes, sem converter valores ausentes automaticamente em zero.
+
+Também foi considerada a estrutura de ingresso na FCTE. A Resolução nº 006/2024 do Conselho da FCTE prevê ingresso unificado na área de Engenharias, com escolha definitiva do curso ao final do primeiro ano de vínculo~\cite{unb2024resolucao006}, enquanto a Resolução nº 01/2025 reorganiza o ingresso e vincula a Engenharia de Software à área de Computação desde a entrada~\cite{unb2025resolucao01}. Como a metodologia do Inep aplica tratamento específico para cursos de destino de Área Básica de Ingresso (ABI)~\cite{inep2017metodologia}, não foram atribuídas automaticamente à Engenharia de Software saídas anteriores à vinculação ao curso.
+
+\begin{table}[ht]
+  \centering
+  \caption{Caracterização dos campi analisados e cursos de computação considerados}
+  \label{tab:campi-cursos}
+  \small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+     & \textbf{Darcy Ribeiro (Asa Norte)} & \textbf{FCTE (Gama)} \\
+    \midrule
+    Porte institucional        & Campus sede, de grande porte        & Campus menor, com cinco bacharelados \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Cursos de computação (código no Censo)}} \\
+    \quad Ciência da Computação (127)      & \checkmark & --- \\
+    \quad Engenharia de Computação (122204) & \checkmark & --- \\
+    \quad Engenharia de Software (112891)  & ---        & \checkmark \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Indicadores de interesse}
+A caracterização anual abrangeu ingressantes (`QT\_ING`), matrículas (`QT\_MAT`) e concluintes (`QT\_CONC`), apresentados na Figura~\ref{fig:Fig1}, conforme as definições dos dicionários do Censo. Variáveis de perfil (como sexo, faixa etária, cor ou raça e reserva de vagas) não foram extrapoladas além dos recortes disponíveis, e não foram inferidos renda, distância de deslocamento ou condições de moradia a partir da localização do campus.
+
+Para a trajetória por coorte, utilizaram-se as taxas oficiais de permanência ($\mathrm{TAP}$), conclusão acumulada ($\mathrm{TCA}$) e desistência acumulada ($\mathrm{TDA}$). Segundo o \cite{inep2017metodologia}, a permanência compreende vínculos de ``cursando'' ou ``matrícula trancada''; a conclusão corresponde à formação; e a desistência inclui desvinculação ou transferência para outro curso da instituição. Os denominadores correspondem aos ingressantes da coorte subtraídos dos falecimentos acumulados ($IG_{j,T} - F_{j,T,t}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{fig1.jpg}
+\caption{Quantidade de ingressantes, matriculados e concluintes por ano}
+\label{fig:Fig1}
+\end{figure}
+
+A desistência foi interpretada no nível do curso e não como abandono necessário da UnB ou da educação superior~\cite{inep2017metodologia}, e a razão entre concluintes e ingressantes do mesmo ano não foi tratada como taxa de conclusão de coorte.
+
+\subsection{Estratégia de comparação}
+Os cursos foram descritos inicialmente de forma desagregada por séries anuais e curvas de coorte (Figura~\ref{fig:Fig2}), preservando a composição de cada grupo e evitando o uso de médias simples de percentuais. Para assegurar horizontes equivalentes de acompanhamento, adotou-se como referência principal o quinto ano decorrido após o ingresso ($t - T = 5$), contemplando as cinco coortes de 2015 a 2019 acompanhadas até 2024. Coortes posteriores a 2019 foram inspecionadas apenas nos horizontes disponíveis até 2024, sem tratá-las como trajetórias encerradas.
+
+Para a síntese por campus no horizonte de 5 anos, somaram-se os denominadores ajustados e as respectivas contagens de permanência, conclusão acumulada e desistência acumulada dos cursos de cada unidade, agregando Ciência da Computação e Engenharia de Computação para o campus Darcy Ribeiro e mantendo Engenharia de Software como representante da FCTE. Para cada proporção calculou-se o intervalo de confiança de 95\% de Wilson (Equação~\ref{eq:wilson}), e os contrastes entre campi em pontos percentuais foram avaliados pelo intervalo de Newcombe (Equações~\ref{eq:newL} e~\ref{eq:newU}), tratados como medidas descritivas de estabilidade das estimativas agregadas, sem caráter inferencial ou causal. Complementarmente, verificou-se a sensibilidade dos indicadores no ano correspondente ao prazo de integralização de cada curso.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{fig2_trajetorias.jpg}
+\caption{Permanência, Conclusão e Desistência por coorte}
+\label{fig:Fig2}
+\end{figure}
+
+\subsection{Análise do período pandêmico}
+Adotaram-se quatro períodos de anos de referência da trajetória, como organização descritiva dos dados: pré (2016--2019), pandemia (2020--2021), transição (2022) e pós (2023--2024). A escolha busca separar o intervalo anterior ao contexto pandêmico, os anos centrais de restrições e adaptações registradas institucionalmente, o ano de transição e o período mais recente disponível nas séries analisadas. Semestres letivos não coincidem com anos de referência do Censo/Indicadores de Trajetória; a periodização é aproximada.
+
+Utiliza-se idade da coorte ($t-T$, anos após o ingresso) em faixas 1--2, 3--4 e 5 ou mais. O risco anual de desistência no ano de referência $t$ é definido como desistências registradas no ano $t$ divididas pelo número em risco no início do intervalo: no primeiro ano observado da coorte na base, o denominador corresponde aos ingressantes da coorte; nos anos seguintes, corresponde às permanências registradas no ano $t-1$. O risco anual de conclusão segue definição análoga. Proporções agregadas empregam intervalo de Wilson a 95\% (Equação~\ref{eq:wilson}); diferenças FCTE menos Darcy Ribeiro em pontos percentuais usam Newcombe (Equações~\ref{eq:newL} e~\ref{eq:newU}). Esses intervalos são tratados como medidas descritivas de estabilidade das estimativas, não como erro amostral. Grupos com total em risco inferior a 30 são sinalizados como baixa precisão. Foi examinada sensibilidade com janela 2020--2022 e por curso em saídas auxiliares do projeto. O teste exploratório de adiamento compara, na mesma idade, coortes de ingresso 2019 e 2020 em anos de referência de pós (2023--2024) com coortes anteriores nas mesmas idades, a partir de agregações de contagens, com base de comparação que exclui observações de 2020--2021.
+
+Marcos institucionais verificados: suspensão do calendário em 23/03/2020 (Resolução do CEPE nº 0015/2020, revogada pela Resolução do CEPE nº 0059/2020); retomada remota em 17/08/2020, com o 1º/2020 letivo até 18/12/2020 (Resolução do CEPE nº 0059/2020, arts. 2º e 23)~\cite{unb_cepe_0059_2020}; o 2º/2020 ocorreu em 01/02/2021--22/05/2021 conforme calendário do SAA~\cite{unb_saa_2020_2}. Calendários do SAA para 1º/2021, 2º/2021 e 1º/2022 foram consultados como referência institucional~\cite{unb_saa_2021_1,unb_saa_2021_2,unb_saa_2022_1}, e o guia institucional da UnB Notícias contextualizou a retomada em 10/08/2020~\cite{unb_noticias_retomada_2020}. Não se afirmam no texto regimes como ``híbrido'', ``passaporte vacinal'' nem ``100\% presencial''. A proteção de IRA, o prazo máximo de permanência e a condição suspensa constam de forma confirmada para o 1º/2020 na Resolução do CEPE nº 0059/2020 (arts. 6º e 8º); não se generalizam para semestres seguintes sem norma correspondente citada. Registra-se como flexibilização documentada em resoluções do CEPE a retirada de disciplinas até o último dia letivo nos semestres 2020/1 a 2021/2 e, no 1º/2022 (2022.1), trancamentos justificados previstos pela Resolução do CEPE nº 0038/2022 até 30/07/2022, com trancamento geral automático de 31/07/2022 a 27/08/2022.
+
+Os indicadores de trajetória disponíveis abrangem coortes de ingresso até 2020, acompanhadas até 2024; ``pós-pandemia'' refere-se a anos de referência (2023--2024) de coortes que ingressaram em 2020 ou antes.
+
+\subsection{Limitações e reprodutibilidade}
+As comparações entre cursos e campi ficam limitadas pelo desenho observacional e pela sobreposição entre curso, campus e regime de ingresso (inclusive a trajetória via Área Básica de Ingresso na FCTE em parte do período), o que impede isolar a localização como fator causal. Os dados públicos são agregados por curso/coorte (Censo e Indicadores de Trajetória do Inep), sem variáveis socioeconômicas, de percurso escolar ou de contexto individual; agregações com total em risco reduzido podem ter baixa precisão, conforme avisos nas saídas da análise. Coortes com ingresso a partir de 2021 não estão disponíveis na base de trajetória utilizada para horizontes completos. A periodização por anos de referência é aproximação descritiva em relação a calendários acadêmicos.
+
+Todo o processamento foi implementado em Python e documentado por \textit{scripts} de extração, validação e análise disponibilizados em repositório público (referenciado no projeto), restringindo-se a divulgação a resultados agregados, sem qualquer tentativa de identificação de estudantes.
+
+\section{Análise e discussão dos resultados}
+
+\subsection{Caracterização da base}
+A consolidação dos dados do Censo da Educação Superior e dos Indicadores de Trajetória do Inep cobriu integralmente o período de 2015 a 2024 para os três cursos analisados da UnB, totalizando 30 observações curso-ano nas séries anuais e 15 pares curso-coorte no recorte principal de acompanhamento em 5 anos (coortes de 2015 a 2019).
+
+Conforme observado na Figura~\ref{fig:Fig1}, Ciência da Computação e Engenharia de Computação mantiveram volumes anuais relativamente estáveis de ingressantes (`QT\_ING`, entre aproximadamente 70 e 110 por ano) e crescimento gradual de matrículas (`QT\_MAT`, próximas de 350 a 520). Em contraste, Engenharia de Software apresentou registros baixos de ingressantes diretos no código do curso (entre 0 e 16 por ano), ao mesmo tempo em que registrou forte crescimento no total de matrículas ativas (ultrapassando 1.300 em 2023) e no número de concluintes (`QT\_CONC`) ao final da série.
+
+\subsection{Trajetórias e comparação dos grupos}
+As curvas de permanência, conclusão acumulada e desistência acumulada ao longo dos anos após o ingresso são apresentadas na Figura~\ref{fig:Fig2}, e os resultados consolidados no horizonte de 5 anos para as coortes de 2015 a 2019 são reunidos na Tabela~\ref{tab:permanencia}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Permanência, conclusão e desistência no horizonte de 5 anos por curso e campus (coortes 2015--2019)}
+  \label{tab:permanencia}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Grupo} & \textbf{Denominador*} & \textbf{Permanência (\%)} & \textbf{Conclusão (\%)} & \textbf{Desistência (\%)} \\
+    \midrule
+    Ciência da Computação     & 511 & 37,8 [33,7; 42,0] & 21,3 [18,0; 25,1] & 40,9 [36,7; 45,2] \\
+    \addlinespace
+    Engenharia de Computação  & 468 & 35,0 [30,9; 39,5] & 19,4 [16,1; 23,3] & 45,5 [41,1; 50,0] \\
+    \addlinespace
+    Engenharia de Software    & 915 & 61,0 [57,8; 64,1] & 17,3 [15,0; 19,9] & 21,7 [19,2; 24,5] \\
+    \addlinespace
+    Darcy Ribeiro (CC + EC)   & 979 & 36,5 [33,5; 39,5] & 20,4 [18,0; 23,1] & 43,1 [40,0; 46,2] \\
+    \addlinespace
+    FCTE (ES)                 & 915 & 61,0 [57,8; 64,1] & 17,3 [15,0; 19,9] & 21,7 [19,2; 24,5] \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{2pt}
+  \begin{minipage}{0.95\linewidth}
+    \footnotesize
+    *Ingressantes menos falecidos acumulados, somados nas 5 coortes (2015--2019) no quinto ano após o ingresso. Entre colchetes: intervalo de confiança de 95\% (Wilson).
+  \end{minipage}
+\end{table}
+
+No agregado das cinco coortes (Tabela~\ref{tab:permanencia}), o grupo da FCTE (Engenharia de Software, $n = 915$) apresentou taxa de permanência de 61,0\% [57,8; 64,1] e desistência acumulada de 21,7\% [19,2; 24,5] ao final de 5 anos. No campus Darcy Ribeiro ($n = 979$), a permanência agregada foi de 36,5\% [33,5; 39,5] e a desistência acumulada atingiu 43,1\% [40,0; 46,2], com comportamento semelhante entre Ciência da Computação (40,9\% de desistência) e Engenharia de Computação (45,5\%). As taxas de conclusão acumulada em 5 anos mantiveram-se próximas entre os dois campi: 20,4\% [18,0; 23,1] no Darcy Ribeiro e 17,3\% [15,0; 19,9] na FCTE.
+
+\subsection{Discussão dos achados}
+Os dados analisados evidenciam dois padrões centrais na comparação entre os cursos e campi. Primeiro, embora a Engenharia de Software esteja alocada em um campus menor (FCTE), o curso apresentou volume expressivo no denominador ajustado (ingressantes menos falecidos) acumulado e denominador acumulado ($n = 915$) superior ao de cada curso do Darcy Ribeiro isoladamente, mesmo com poucos ingressantes diretos (`QT\_ING`) na série anual (Figura~\ref{fig:Fig1}). Esse comportamento não deve ser interpretado apenas como retenção ou gargalo curricular, mas também como reflexo da estrutura de ingresso via Área Básica de Ingresso (ABI) da FCTE, na qual os estudantes optam pelo curso após o ciclo básico e são incorporados às coortes de destino conforme a metodologia do Inep~\cite{inep2017metodologia}.
+
+Segundo, no horizonte de 5 anos (Tabela~\ref{tab:permanencia}), a diferença mais pronunciada entre os grupos ocorre na repartição entre permanência e desistência acumulada, com a FCTE exibindo maior permanência (+24,5~p.p. em relação ao agregado do Darcy Ribeiro) e menor desistência (-21,4~p.p.), enquanto as taxas de conclusão em 5 anos permanecem próximas. Esse padrão coincide com diferenças de regime de ingresso: na FCTE os estudantes passam por um ciclo básico antes da vinculação ao curso de destino, enquanto nos cursos do Darcy Ribeiro o ingresso é direto desde o primeiro semestre, período em que a literatura da UnB registra maior concentração de trocas de curso e desvinculações em análises por forma de ingresso~\cite{cabello_2021}.
+
+Em conjunto, os resultados do horizonte de 5 anos (coortes 2015--2019) mostram diferenças descritivas nos indicadores de permanência e desistência entre os grupos associados aos campi, com taxas de conclusão acumulada próximas nos agregados analisados. A sobreposição entre curso, regime de ingresso (Área Básica de Ingresso em parte do período da FCTE) e campus impede atribuir essas diferenças exclusivamente à localização geográfica ou à infraestrutura física.
+
+\subsection{Análise do período pandêmico (anos de referência 2016--2024)}
+Descrevem-se primeiro mudanças dentro de cada campus (por faixa etária da coorte, $t-T$) e, em seguida, diferenças FCTE menos Darcy Ribeiro em pontos percentuais (p.p.), com intervalos de Newcombe a 95\%. A faixa 1--2 no ano de transição 2022 corresponde a uma leitura concentrada em coortes específicas desse recorte e não é tratada como achado isolado separado do teste exploratório de adiamento. A base de comparação do adiamento exclui anos de referência 2020--2021.
+
+A Tabela~\ref{tab:censo_pandemia} resume médias anuais de ingressantes e concluintes no Censo por período (dados tratados do projeto). No Censo, os ingressantes de Engenharia de Software aparecem em contagens anuais baixas em parte do período, em coerência com o ingresso via Área Básica de Ingresso em parte do recorte; isso limita a leitura direta de ``ingressantes diretos'' por código de curso em alguns anos.
+
+\begin{table}[ht]
+  \centering
+  \caption{Censo da Educa\c{c}\~ao Superior (UnB), m\'edias anuais por curso e per\'iodo de anos de refer\^encia (dados tratados do projeto). Ingressantes de Engenharia de Software no Censo n\~ao s\~ao diretamente compar\'aveis entre per\'iodos em raz\~ao do ingresso por \'Area B\'asica de Ingresso em parte do recorte; o aumento de concluintes em 2022--2024 pode refletir a matura\c{c}\~ao do curso, n\~ao exclusivamente o contexto pand\^emico.}
+  \label{tab:censo_pandemia}
+  \small
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    \textbf{Per\'iodo} & \textbf{Curso} & \textbf{Anos} & \textbf{M\'edia ing.} & \textbf{M\'edia conc.} & \textbf{Soma ing./conc.} \\
+    \midrule
+    2016--2019 & Ciência da Computação & 4 & 102{,}5 & 33{,}2 & 410/133 \\
+    2016--2019 & Engenharia de Computação & 4 & 93{,}8 & 33{,}5 & 375/134 \\
+    2016--2019 & Engenharia de Software & 4 & 6{,}0 & 43{,}8 & 24/175 \\
+    2020--2021 & Ciência da Computação & 2 & 79{,}0 & 38{,}0 & 158/76 \\
+    2020--2021 & Engenharia de Computação & 2 & 76{,}5 & 36{,}0 & 153/72 \\
+    2020--2021 & Engenharia de Software & 2 & 8{,}5 & 54{,}0 & 17/108 \\
+    2022 & Ciência da Computação & 1 & 79{,}0 & 41{,}0 & 79/41 \\
+    2022 & Engenharia de Computação & 1 & 80{,}0 & 23{,}0 & 80/23 \\
+    2022 & Engenharia de Software & 1 & 10{,}0 & 85{,}0 & 10/85 \\
+    2023--2024 & Ciência da Computação & 2 & 95{,}5 & 40{,}0 & 191/80 \\
+    2023--2024 & Engenharia de Computação & 2 & 89{,}0 & 29{,}5 & 178/59 \\
+    2023--2024 & Engenharia de Software & 2 & 5{,}5 & 95{,}0 & 11/190 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{Risco anual de desist\^encia por faixa et\'aria da coorte ($t-T$), campus e per\'iodo (anos de refer\^encia), com IC 95\% de Wilson; diferen\c{c}a FCTE menos Darcy Ribeiro em p.p. com IC 95\% de Newcombe. Fonte: agrega\c{c}\~oes a partir da base de trajet\'oria do projeto. An\'alise descritiva. C\'elulas ``---'' indicam aus\^encia de observa\c{c}\~oes no recorte (por exemplo, faixa 1--2 ap\'os 2022 e faixa 5+ antes de 2020, conforme estrutura da base).}
+  \label{tab:risco_pandemia_faixas}
+  \small
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    \textbf{Per\'iodo} & \textbf{Faixa} & \textbf{Darcy (risco \% [IC])} & \textbf{FCTE (risco \% [IC])} & \textbf{$\Delta$ FCTE$-$Darcy (p.p. [IC])} \\
+    \midrule
+    2016--2019 & 1--2 & 13,1 [11,7; 14,6] & 2,9 [2,3; 3,8] & -10,1 [-11,8; -8,5] \\
+    2016--2019 & 3--4 & 14,0 [10,7; 18,2] & 7,4 [5,1; 10,4] & -6,7 [-11,4; -2,1] \\
+    2016--2019 & 5+ & --- & --- & --- \\
+    2020--2021 & 1--2 & 1,8 [1,1; 3,0] & 1,2 [0,7; 1,9] & -0,7 [-1,9; 0,4] \\
+    2020--2021 & 3--4 & 1,5 [0,7; 3,0] & 1,2 [0,6; 2,5] & -0,2 [-1,9; 1,3] \\
+    2020--2021 & 5+ & 0,0 [0,0; 1,8] & 1,7 [0,7; 3,9] & 1,7 [-0,4; 3,9] \\
+    2022 & 1--2 & 4,5 [2,2; 9,0] & 9,0 [6,1; 13,1] & 4,5 [-0,8; 9,2] \\
+    2022 & 3--4 & 13,5 [10,2; 17,6] & 9,7 [7,3; 12,7] & -3,8 [-8,6; 0,7] \\
+    2022 & 5+ & 12,2 [8,4; 17,6] & 17,8 [13,7; 22,7] & 5,5 [-1,2; 11,8] \\
+    2023--2024 & 1--2 & --- & --- & --- \\
+    2023--2024 & 3--4 & 8,0 [5,8; 10,9] & 6,5 [4,9; 8,6] & -1,5 [-4,8; 1,5] \\
+    2023--2024 & 5+ & 7,6 [5,6; 10,2] & 5,6 [4,2; 7,5] & -2,0 [-5,0; 0,7] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+No Darcy Ribeiro, o risco anual de desistência na faixa 1--2 foi de 13{,}1\% em 2016--2019, 1{,}8\% em 2020--2021 e 4{,}5\% em 2022 (Tabela~\ref{tab:risco_pandemia_faixas}); na faixa 3--4 passou de 14{,}0\% para 1{,}5\%, 13{,}5\% em 2022 e 8{,}0\% em 2023--2024; na faixa 5 ou mais, 0{,}0\% em 2020--2021, 12{,}2\% em 2022 e 7{,}6\% em 2023--2024. Na FCTE, na faixa 1--2 observou-se 2{,}9\%, 1{,}2\% e 9{,}0\%; na faixa 3--4, 7{,}4\%, 1{,}2\%, 9{,}7\% e 6{,}5\% (2023--2024); na faixa 5 ou mais, 1{,}7\%, 17{,}8\% em 2022 e 5{,}6\% em 2023--2024. As diferenças FCTE menos Darcy Ribeiro foram mais negativas em 2016--2019 nas faixas 1--2 e 3--4 e variaram em recortes posteriores, sempre de forma descritiva e com intervalos que podem incluir zero conforme a Tabela~\ref{tab:risco_pandemia_faixas}.
+
+A Figura~\ref{fig:risco_desistencia_anual} ilustra o risco anual de desistência por ano de referência e coorte. Como leitura cautelosa, a hipótese de flexibilização institucional (retirada de disciplinas até o último dia em 2020/1--2021/2 e regras de trancamento descritas para 2022.1, incluindo trancamento geral automático em período definido, conforme resoluções do CEPE citadas na metodologia) é apresentada como leitura plausível no plano descritivo dos registros do Inep, sem implicar relação causal a partir destes dados agregados. Na FCTE, a entrada por Área Básica de Ingresso em parte do período implica que o risco por idade reflete também a dinâmica de vinculação ao curso de destino conforme as regras do Inep, o que dificulta comparações diretas com o ingresso direto do Darcy Ribeiro.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{fig_risco_desistencia_anual.png}
+\caption{Risco anual de desistência por ano de referência, coorte de ingresso e campus (faixa 2020--2021 sombreada nos anos de referência).}
+\label{fig:risco_desistencia_anual}
+\end{figure}
+
+A verificação exploratória de adiamento (coortes de ingresso 2019 e 2020 no pós, anos de referência 2023--2024, comparadas a coortes anteriores nas mesmas idades; base exclui 2020--2021) não indica elevação uniforme e consistente do risco anual de desistência em todos os contrastes examinados; os detalhes constam nos arquivos de saída do projeto. Em sensibilidade com janela 2020--2022 e desagregação por curso, os resultados por faixa e curso estão nos arquivos de saída correspondentes. Não foram identificadas coortes de ingresso a partir de 2021 na base de trajetória utilizada; horizontes completos para essas coortes não são possíveis com esses dados.
+
+\section{Limitações da pesquisa}\label{sec:figs}
+As comparações ficam limitadas pelo desenho observacional e pela sobreposição entre curso, campus e regime de ingresso (incluindo Área Básica de Ingresso na FCTE em parte do período), o que impede isolar a localização como fator causal. Os dados públicos são agregados por curso/coorte (Censo e Indicadores de Trajetória do Inep), sem variáveis socioeconômicas, de percurso escolar ou de contexto individual; agregações com total em risco reduzido podem ter baixa precisão. Coortes com ingresso a partir de 2021 não estão disponíveis na base de trajetória utilizada para horizontes completos. A periodização por anos de referência é aproximação descritiva em relação a calendários acadêmicos; marcos institucionais do período pandêmico foram considerados apenas quando amparados por fontes primárias citadas na metodologia.
+
+\section{Conclusão e trabalhos futuros}
+De forma descritiva, observam-se diferenças nos padrões de permanência e desistência acumulada entre os grupos associados aos campi no horizonte de 5 anos (coortes 2015--2019), com taxas de conclusão acumulada próximas nos agregados analisados, além de variação temporal dos riscos anuais por faixa etária nos anos de referência 2016--2024. Essas observações não permitem atribuir causalmente os resultados à localização dos campi, em razão da sobreposição entre curso e regime de ingresso, de mudanças institucionais no período e da ausência de variáveis socioeconômicas individuais nos dados agregados. Estudos futuros com dados individuais e desenho apropriado poderiam examinar mecanismos associados a esses padrões.
+
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+
+\end{document}
